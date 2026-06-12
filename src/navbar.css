@@ -1,0 +1,260 @@
+/* ========================================
+   导航栏组件 CSS
+   包含：.navbar, .logo, .nav-links, .search-box
+   ======================================== */
+
+/* ---------- 基础重置 ---------- */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  line-height: 1.6;
+  color: #333;
+  background: #f5f5f5;
+}
+
+/* ---------- 导航栏容器 ---------- */
+/*
+ * .navbar 使用 display: flex 创建水平排列的弹性布局。
+ * align-items: center 使子元素在交叉轴（垂直方向）上居中对齐。
+ * justify-content: space-between 将 .logo、.nav-links、.search-box
+ *   三个子元素分别推到左侧、中间和右侧。
+ */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  height: 64px;
+  background-color: #1a1a2e;
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* ---------- Logo 区域 ---------- */
+/*
+ * .logo 使用 flex-shrink: 0 防止在空间不足时被压缩，
+ * 确保品牌标识始终完整显示。
+ */
+.logo {
+  flex-shrink: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #e94560;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.logo:hover {
+  opacity: 0.85;
+}
+
+/* ---------- 导航链接 ---------- */
+/*
+ * .nav-links 同样使用 display: flex 以水平方式排列各个链接项。
+ * gap: 24px 控制链接之间的间距。
+ * flex: 1 让其占据剩余空间，实现导航链接居中分布。
+ * justify-content: center 使链接整体在可用空间内居中。
+ */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex: 1;
+  justify-content: center;
+  list-style: none;
+}
+
+.nav-links a {
+  color: #eee;
+  text-decoration: none;
+  font-size: 0.95rem;
+  padding: 6px 12px;
+  border-radius: 4px;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  background-color: rgba(233, 69, 96, 0.15);
+  color: #e94560;
+}
+
+/* ---------- 搜索框 ---------- */
+/*
+ * .search-box 内部也采用 display: flex 将输入框和按钮排列在同一行。
+ * flex-shrink: 0 保证搜索框区域不会被挤压。
+ * align-items: center 让输入框与搜索按钮垂直居中。
+ */
+.search-box {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  background: #16213e;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid #0f3460;
+  transition: border-color 0.2s;
+}
+
+.search-box:focus-within {
+  border-color: #e94560;
+}
+
+.search-box input {
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #fff;
+  padding: 8px 16px;
+  font-size: 0.9rem;
+  width: 200px;
+}
+
+.search-box input::placeholder {
+  color: #888;
+}
+
+.search-box button {
+  border: none;
+  background: #e94560;
+  color: #fff;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background-color 0.2s;
+}
+
+.search-box button:hover {
+  background: #c73e54;
+}
+
+/* ---------- 汉堡菜单按钮（移动端） ---------- */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: #fff;
+  border-radius: 2px;
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+/* ========================================
+   响应式断点
+   ======================================== */
+
+/* ---------- 平板断点 (≤ 768px) ---------- */
+/*
+ * 当视口宽度 ≤ 768px 时：
+ * - 隐藏 .nav-links 的水平排列，改为纵向折叠菜单
+ * - 搜索框宽度缩小
+ * - 显示汉堡菜单按钮
+ */
+@media (max-width: 768px) {
+  .navbar {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 12px 16px;
+  }
+
+  /* 汉堡按钮显示 */
+  .hamburger {
+    display: flex;
+    order: 3;
+    margin-left: auto;
+  }
+
+  /* 导航链接折叠为纵向列表 */
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    order: 4;
+    gap: 0;
+    padding-top: 12px;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-links li {
+    width: 100%;
+  }
+
+  .nav-links a {
+    display: block;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  /* 搜索框缩小 */
+  .search-box {
+    order: 2;
+    margin-right: 12px;
+  }
+
+  .search-box input {
+    width: 120px;
+  }
+}
+
+/* ---------- 手机断点 (≤ 480px) ---------- */
+/*
+ * 当视口宽度 ≤ 480px 时：
+ * - 搜索框移到折叠菜单内部，占满整行
+ * - Logo 字体缩小
+ */
+@media (max-width: 480px) {
+  .logo {
+    font-size: 1.2rem;
+  }
+
+  .search-box {
+    order: 4;
+    width: 100%;
+    margin: 12px 0 0;
+  }
+
+  .search-box input {
+    width: 100%;
+    flex: 1;
+  }
+}
+
+/* ---------- 示例页面内容 ---------- */
+.page-content {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.page-content h1 {
+  font-size: 1.8rem;
+  margin-bottom: 16px;
+}
+
+.page-content p {
+  margin-bottom: 12px;
+  color: #555;
+}

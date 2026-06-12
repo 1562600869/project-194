@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>导航栏组件示例 - 带搜索框</title>
+  <link rel="stylesheet" href="navbar.css" />
+</head>
+<body>
+
+  <!-- 导航栏 -->
+  <nav class="navbar">
+    <!-- Logo -->
+    <a href="#" class="logo">MyBrand</a>
+
+    <!-- 导航链接 -->
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#" class="active">首页</a></li>
+      <li><a href="#">产品</a></li>
+      <li><a href="#">关于</a></li>
+      <li><a href="#">联系我们</a></li>
+    </ul>
+
+    <!-- 搜索框 -->
+    <div class="search-box">
+      <input type="text" placeholder="搜索..." aria-label="搜索" />
+      <button type="button" aria-label="搜索按钮">搜索</button>
+    </div>
+
+    <!-- 汉堡菜单按钮（移动端可见） -->
+    <button class="hamburger" id="hamburger" aria-label="切换菜单">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <!-- 页面内容 -->
+  <main class="page-content">
+    <h1>导航栏组件文档示例</h1>
+    <p>这是一个带有搜索框的响应式导航栏组件演示页面。请缩放浏览器窗口以查看在不同断点下的布局变化。</p>
+    <p>在平板（≤ 768px）断点下，导航链接将折叠到汉堡菜单中，搜索框保持可见但宽度缩小。</p>
+    <p>在手机（≤ 480px）断点下，搜索框将移入折叠区域并占满整行宽度。</p>
+    <p>详细的 CSS 类说明、Flex 布局分析及响应式断点文档请参阅 <code>navbar-doc.md</code>。</p>
+  </main>
+
+  <!-- 简单的汉堡菜单交互脚本 -->
+  <script>
+    (function () {
+      var btn = document.getElementById('hamburger');
+      var nav = document.getElementById('navLinks');
+      if (btn && nav) {
+        btn.addEventListener('click', function () {
+          nav.classList.toggle('open');
+        });
+      }
+    })();
+  </script>
+
+</body>
+</html>
