@@ -1,0 +1,179 @@
+/* ==========================================================================
+   navbar.css — 带搜索框的响应式导航栏
+   结构：.navbar > .logo + .nav-links + .search-box
+   布局核心：Flexbox（弹性盒）
+   ========================================================================== */
+
+/* ---- 基础重置（仅作用于本组件相关元素，便于独立演示） ---- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+    Arial, sans-serif;
+  color: #1f2933;
+  background: #f5f7fa;
+}
+
+/* ==========================================================================
+   1. 容器：.navbar
+   - display:flex 让三个直接子元素（.logo / .nav-links / .search-box）水平排列
+   - align-items:center 使它们在垂直方向居中对齐
+   - gap 控制子元素之间的间距
+   ========================================================================== */
+.navbar {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  height: 64px;
+  padding: 0 1.5rem;
+  background: #ffffff;
+  border-bottom: 1px solid #e4e7eb;
+}
+
+/* ==========================================================================
+   2. 品牌区：.logo
+   - flex: 0 0 auto —— 不放大、不收缩，宽度由内容决定，始终保持原始尺寸
+   ========================================================================== */
+.logo {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #2563eb;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.logo .logo-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   3. 导航链接：.nav-links
+   - 本身也是一个 flex 容器，让内部 <li> 横向排列
+   - flex: 1 1 auto —— 占据剩余可用空间，把 .search-box 推到最右侧
+   ========================================================================== */
+.nav-links {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-links a {
+  display: inline-block;
+  padding: 0.4rem 0.2rem;
+  color: #52606d;
+  text-decoration: none;
+  font-size: 0.95rem;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.nav-links a:hover,
+.nav-links a:focus {
+  color: #2563eb;
+  border-bottom-color: #2563eb;
+}
+
+/* ==========================================================================
+   4. 搜索框：.search-box
+   - flex: 0 0 auto —— 桌面端保持固定宽度，不被压缩
+   - 内部 input 设定一个基础宽度
+   ========================================================================== */
+.search-box {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+}
+
+.search-box input[type="search"] {
+  width: 220px;
+  height: 38px;
+  padding: 0 0.9rem;
+  font-size: 0.9rem;
+  color: #1f2933;
+  background: #f5f7fa;
+  border: 1px solid #cbd2d9;
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, width 0.2s ease;
+}
+
+.search-box input[type="search"]:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* ==========================================================================
+   5. 响应式折叠断点
+   ==========================================================================
+   断点 A：≤ 768px（平板 / 窄屏）
+   - .navbar 允许换行（flex-wrap: wrap），高度改为自适应
+   - .nav-links 换到第二行并占满整行
+   - .search-box 与 .logo 同处第一行，input 拉伸为弹性宽度
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  .navbar {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 0.75rem 1rem;
+    row-gap: 0.75rem;
+  }
+
+  /* 第一行：logo 在左 */
+  .logo {
+    order: 1;
+  }
+
+  /* 第一行：搜索框在右，自动占据 logo 之外的剩余空间 */
+  .search-box {
+    order: 2;
+    flex: 1 1 auto;
+  }
+
+  .search-box input[type="search"] {
+    width: 100%;
+  }
+
+  /* 第二行：导航链接整行铺开 */
+  .nav-links {
+    order: 3;
+    flex: 1 1 100%;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   断点 B：≤ 480px（手机）
+   - .nav-links 由横向排列改为纵向堆叠，避免链接挤压换行
+   -------------------------------------------------------------------------- */
+@media (max-width: 480px) {
+  .nav-links {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .nav-links a {
+    padding: 0.6rem 0;
+    border-bottom: 1px solid #e4e7eb;
+  }
+}

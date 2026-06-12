@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>带搜索框的响应式导航栏 · 演示</title>
+    <link rel="stylesheet" href="navbar.css" />
+  </head>
+  <body>
+    <!-- ====================================================================
+         导航栏组件
+         .navbar 是 flex 容器，依次包含：
+           .logo        品牌标识
+           .nav-links   导航链接列表
+           .search-box  搜索框
+         ==================================================================== -->
+    <nav class="navbar">
+      <a class="logo" href="#">
+        <span class="logo-mark">C</span>
+        <span>Comet</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#">首页</a></li>
+        <li><a href="#">产品</a></li>
+        <li><a href="#">文档</a></li>
+        <li><a href="#">价格</a></li>
+        <li><a href="#">关于</a></li>
+      </ul>
+
+      <div class="search-box">
+        <input type="search" placeholder="搜索…" aria-label="站内搜索" />
+      </div>
+    </nav>
+
+    <!-- 仅用于演示页面留白，非组件的一部分 -->
+    <main style="max-width: 760px; margin: 2rem auto; padding: 0 1.5rem;">
+      <h1>响应式导航栏演示</h1>
+      <p>
+        缩放浏览器窗口以观察布局变化：宽度 ≤ 768px 时导航链接换到第二行，
+        宽度 ≤ 480px 时导航链接改为纵向堆叠。详细说明见
+        <code>README.md</code>。
+      </p>
+    </main>
+  </body>
+</html>
